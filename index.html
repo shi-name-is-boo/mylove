@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Lavender Love</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. VARIABLES & THEME --- */
+        :root {
+            --primary: #8e44ad;      /* Deep Purple */
+            --secondary: #d2b4de;    /* Soft Lilac */
+            --accent: #e8daef;       /* Very Light Lavender */
+            --text: #4a235a;         /* Dark Purple Text */
+            --glass: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --envelope-bg: #d7bde2;
+            --envelope-flap: #c39bd3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(45deg, #f3e5f5, #e1bee7, #d1c4e9);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 2. BACKGROUND PARTICLES --- */
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* --- 3. LAYOUT & GLASSMORPHISM --- */
+        section {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0; 
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            width: 95%;
+            text-align: center;
+            position: relative;
+            overflow: visible; /* Important for envelope to pop out */
+        }
+
+        h1, h2 { font-family: 'Great Vibes', cursive; color: var(--primary); }
+        h1 { font-size: 3.5rem; line-height: 1.2; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        p { font-size: 1.1rem; line-height: 1.6; color: #5b2c6f; }
+
+        /* --- 4. HERO SECTION --- */
+        .typewriter h1 {
+            overflow: hidden; 
+            white-space: nowrap; 
+            margin: 0 auto;
+            border-right: .15em solid var(--primary); 
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+            max-width: fit-content;
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--primary); } }
+
+        /* --- 5. TIMER --- */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .time-unit {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .time-unit span { display: block; font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+        .time-unit label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- 6. POLAROID GALLERY --- */
+        .gallery {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+        }
+        .polaroid {
+            background: white; padding: 10px 10px 35px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: rotate(-2deg); transition: transform 0.3s;
+            width: 140px; /* Smaller for mobile */
+        }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid:hover { transform: scale(1.1) rotate(0deg); z-index: 10; }
+        .polaroid img { width: 100%; height: 140px; object-fit: cover; filter: sepia(10%); }
+
+        /* --- 7. FIXED ENVELOPE CSS --- */
+        .envelope-wrapper {
+            height: 220px;
+            margin-top: 50px;
+            cursor: pointer;
+            perspective: 1000px; 
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background: var(--envelope-bg);
+            margin: 0 auto;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* The Flap (Top Triangle) */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid var(--envelope-flap); /* Darker purple */
+            transform-origin: top;
+            transition: transform 0.5s 0.2s, z-index 0.2s;
+            z-index: 3; /* Starts on top */
+        }
+
+        /* The Pocket (Bottom Triangle) - Hides the bottom of the letter */
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-bottom: 100px solid #e1bee7; /* Lighter purple to differentiate */
+            z-index: 2; /* Above letter, below flap */
+            border-radius: 0 0 10px 10px;
+            pointer-events: none;
+        }
+
+        /* The Letter */
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 140px;
+            background: white;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.6s;
+            z-index: 1; /* Inside */
+            overflow: hidden; /* Hide text if it peeks out */
+            border-radius: 5px;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+
+        .letter-content {
+            opacity: 0; /* Text hidden initially */
+            transition: opacity 0.5s 0.5s; /* Delay fade in */
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        /* --- OPEN STATE ANIMATIONS --- */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0; /* Flap goes behind */
+        }
+
+        .envelope-wrapper.open .letter {
+            height: 280px; /* Letter grows */
+            transform: translateX(-50%) translateY(-100px); /* Slides Up */
+            z-index: 4; /* Comes completely to front */
+        }
+
+        .envelope-wrapper.open .letter-content {
+            opacity: 1; /* Text appears */
+        }
+
+        /* --- 8. MUSIC BUTTON --- */
+        .spotify-btn {
+            background: #1DB954; color: white; padding: 15px 30px; 
+            border-radius: 50px; text-decoration: none; font-weight: bold;
+            box-shadow: 0 5px 15px rgba(29, 185, 84, 0.4); display: inline-block;
+            transition: transform 0.2s;
+        }
+        .spotify-btn:active { transform: scale(0.95); }
+
+        /* Mobile tweaks */
+        @media (max-width: 400px) {
+            h1 { font-size: 2.5rem; }
+            .typewriter h1 { font-size: 2rem; }
+            .timer-grid { gap: 5px; }
+            .time-unit { padding: 5px; }
+            .time-unit span { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <section class="hero visible">
+        <div class="glass-card">
+            <div class="typewriter">
+                <h1>To My Love, Azhagi</h1>
+            </div>
+            <p style="margin-top: 20px; font-size: 2rem;">💜</p>
+            <p>Scroll down for a surprise...</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="glass-card">
+            <h2>Time Since We Propose</h2>
+            <div class="timer-grid" id="timer">
+                </div>
+            <p style="margin-top: 20px;">Every second is a blessing.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="glass-card" style="background: transparent; border: none; box-shadow: none;">
+            <h2>Love You Di Thangoo💜</h2>
+            <div class="gallery">
+                <div class="polaroid">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=400&auto=format&fit=crop" alt="Us">
+                    <p style="margin-top:5px; font-family:'Great Vibes';"></p>
+                </div>
+                <div class="polaroid">
+                    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=400&auto=format&fit=crop" alt="Us">
+                    <p style="margin-top:5px; font-family:'Great Vibes';"></p>
+                </div>
+                <div class="polaroid">
+                    <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?q=80&w=400&auto=format&fit=crop" alt="Us">
+                    <p style="margin-top:5px; font-family:'Great Vibes';"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="glass-card">
+            <h2>A Note For You</h2>
+            <p>Tap the envelope to open</p>
+            
+            <div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+                <div class="envelope">
+                    <div class="letter">
+                        <div class="letter-content">
+                            <p><strong>My Dearest,</strong></p>
+                            <br>
+                            <p>
+                                I wanted to code something special to show you how much you mean to me.
+                                You are the error-free logic in my chaotic code.
+                                <br><br>
+                                I love you endlessly.
+                            </p>
+                            <br>
+                            <p><strong>- Your Coder Boyfriend</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="min-height: 40vh;">
+        <div class="glass-card">
+            <p>Listen to our song while you read this...</p>
+            <a href="https://youtu.be/dImiR3Sr8Wo?si=mqdRFV5-ILnbyHsX" class="spotify-btn">
+                Play on Youtube 🎧
+            </a>
+        </div>
+    </section>
+
+    <script>
+        /* 1. SCROLL REVEAL ANIMATION */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        /* 2. BACKGROUND PARTICLES */
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 20;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 20 + 5 + 'px';
+                particle.style.width = size;
+                particle.style.height = size;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        /* 3. RELATIONSHIP TIMER */
+        // --- CHANGE THE DATE HERE (Year, MonthIndex, Day) ---
+        // Note: Month is 0-indexed (Jan=0, Feb=1, etc.)
+        const startDate = new Date(2025, 7, 23); // Feb 14, 2023
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("timer").innerHTML = `
+                <div class="time-unit"><span>${days}</span><label>Days</label></div>
+                <div class="time-unit"><span>${hours}</span><label>Hrs</label></div>
+                <div class="time-unit"><span>${minutes}</span><label>Mins</label></div>
+                <div class="time-unit"><span>${seconds}</span><label>Secs</label></div>
+            `;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
